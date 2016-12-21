@@ -1,5 +1,3 @@
-# Dependencies of version 0.3.3
-
 ## Dependencies under Apache 2 License
 
 * `com.android.support:appcompat-v7`
