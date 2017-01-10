@@ -1,0 +1,144 @@
+Getting started with the SchedJoules Event Discovery SDK is easy. Just follow these steps to get it running in 5 minutes.
+
+# Prerequisites
+
+* AndroidStudio 2.x
+* an existing Android project
+
+# Step 1: Add Gradle dependency
+
+At present the SDK can be pulled in via [jitpack.io](https://jitpack.io). To make use of that add the `https://jitpack.io` maven repository to your project Gradle file (the `build.gradle` in the root of your project directory). It should look like this:
+
+```gradle
+allprojects {
+    repositories {
+        jcenter()
+        // … optionally other repositories here …
+        // add jitpack.io if not already in here:
+        maven { url "https://jitpack.io" }
+    }
+}
+```
+Now add SchedJoules `android-event-discovery-sdk` to the dependencies of your project Gradle file (the `build.gradle` in your application module directory).
+
+```gradle
+dependencies {
+    compile 'com.android.support:appcompat-v7:23.4.0' // should be at least this version, newer ones should work too
+    // all the other dependencies here
+    compile 'com.github.schedjoules:android-event-discovery-sdk:0.3.4'
+}
+```
+
+# Step 2: Create API Service
+The SDK uses a service to connect to the SchedJoules API. While most code of the service is contained in the SDK itself, it still needs some data provided by you to work.
+In particular these are:
+* your SchedJoules API Key (see [[Getting an API key]])
+
+   Note: Do not use the demo key (the one we use in this guide) for production releases.
+
+* an `HttpRequestExecutor` to send HTTP requests
+* a `UserIdentifier` for the current user
+
+   The user-id should be unique per installation. It can be a random string, but it should not change after the first launch. Using `new SharedPrefsUserIdentifier(context)` satisfies these requirements.
+
+The service must extend `AbstractApiService` and provide an `ApiFactory` to the constructor. In general it will look like this (copy and paste ready):
+
+```Java
+public final class ApiService extends AbstractApiService
+{
+    public ApiService()
+    {
+        super(new ApiFactory()
+        {
+            @NonNull
+            @Override
+            public Api schedJoulesApi(@NonNull Context context)
+            {
+                return new SchedJoulesApi(
+                        new SchedJoulesApiClient(
+                                // this is the demo API key. Make sure to insert your own.
+                                new StringAccessToken("0443a55244bb2b6224fd48e0416f0d9c")),
+                        new Branded(
+                                new Retrying(
+                                        new HttpUrlConnectionExecutor(
+                                                new Finite(
+                                                        new DefaultHttpUrlConnectionFactory(),
+                                                        5000,
+                                                        5000)),
+                                        new DefaultRetryPolicy(3)),
+                                // make sure to use the BuildConfig of your application
+                                new VersionedProduct(BuildConfig.APPLICATION_ID, BuildConfig.VERSION_NAME)),
+                        new SharedPrefsUserIdentifier(context));
+            }
+        });
+    }
+}
+```
+This copy and paste snippet uses an `HttpRequestExecutor` based on `HttpUrlConnection` which should work for most use cases. Please reach out to us if you want to use any other HTTP client implementation.
+
+# Step 3: Register the service in your `AndroidManifest.xml`
+
+Like all services the `ApiService` needs to be registered in the AndroidManifest. Just add the following snippet (make sure the `name` points to the right class)
+
+```xml
+        <service
+            android:name=".ApiService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.schedjoules.API"/>
+            </intent-filter>
+        </service>
+```
+
+# Step 4: Add your Google Places API key
+
+The SDK currently uses Google places to search for locations. For this to work you need to provide your [own (free) Places API key](https://developers.google.com/places/web-service/get-api-key?hl=en) if you don't do that already.
+
+After you received your key, add it to the `<application>` section of your `AndroidManifest.xml` like so:
+
+```xml
+    <meta-data
+                android:name="com.google.android.geo.API_KEY"
+                android:value="YOUR_PLACES_API_KERY_HERE"/>
+```
+
+# Step 5: Enable data binding
+
+At present the SDK uses data binding for certain screens. This may change but for the time being you have to enable this in your application Gradle build file (the `build.gradle` in your application module directory).
+
+Add the following snippet to the `android` section of that file:
+
+```gradle
+    dataBinding {
+        enabled = true
+    }
+```
+
+# Step 6: Launch the event discovery
+
+Congratulations, you've successfully integrated the SDK into your project. Now it's time to actually call the Event Discovery from your code.
+
+We've made it easy to do this. You don't need to fiddle with `Intent`s or such. To launch the Event Discovery just execute the following code:
+
+```Java
+new BasicEventDiscovery().start(context);
+```
+
+You can launch the Event Discovery for a specific date by calling `withStart(DateTime)` like so:
+```Java
+new BasicEventDiscovery()
+    // start the Event Discovery for in 10 days from now
+    .withStart(DateTime.now().addDuration(new Duration(1, 10, 0)))
+    .start(context);
+```
+or if you have a timestamp of the date like so:
+```Java
+new BasicEventDiscovery()
+    // start the Event Discovery at the given absolute time
+    .withStart(new DateTime(millisSinceTheEpoch))
+    .start(context);
+```
+
+# Congratulations
+
+You can now launch the Event Discovery from your app.
