@@ -76,7 +76,17 @@ public final class ApiService extends AbstractApiService
 ```
 This copy and paste snippet uses an `HttpRequestExecutor` based on `HttpUrlConnection` which should work for most use cases. Please reach out to us if you want to use any other HTTP client implementation.
 
-# Step 3: Register the service in your `AndroidManifest.xml`
+# Step 3: Update `AndroidManifest.xml`
+
+## Add Internet permission
+
+Most apps probably already use Internet Permission. If you don't you have to add it to your Manifest, since the SDK can't load anything without Internet:
+
+```
+    <uses-permission android:name="android.permission.INTERNET"/>
+```
+
+## Register the `ApiService`
 
 Like all services the `ApiService` needs to be registered in the AndroidManifest. Just add the following snippet (make sure the `name` points to the right class)
 
@@ -90,7 +100,7 @@ Like all services the `ApiService` needs to be registered in the AndroidManifest
         </service>
 ```
 
-# Step 4: Add your Google Places API key
+## Add your Google Places API key
 
 The SDK currently uses Google places to search for locations. For this to work you need to provide your [own (free) Places API key](https://developers.google.com/places/web-service/get-api-key?hl=en) if you don't do that already.
 
@@ -102,7 +112,7 @@ After you received your key, add it to the `<application>` section of your `Andr
                 android:value="YOUR_PLACES_API_KERY_HERE"/>
 ```
 
-# Step 5: Enable data binding
+# Step 4: Enable data binding
 
 At present the SDK uses data binding for certain screens. This may change but for the time being you have to enable this in your application Gradle build file (the `build.gradle` in your application module directory).
 
@@ -113,6 +123,21 @@ Add the following snippet to the `android` section of that file:
         enabled = true
     }
 ```
+
+# Step 5: Add Proguard rules for Glide
+
+This step only applies if you use Proguard to optimize, shrink or obfuscate your apk, something that you really should do.
+
+The SDK uses Glide to load and present images in the UI. Since we use a custom Glide module you need to add the following lines to your Proguard configuration (if not already present):
+
+```
+-keep public class * implements com.bumptech.glide.module.GlideModule
+-keep public enum com.bumptech.glide.load.resource.bitmap.ImageHeaderParser$** {
+    **[] $VALUES;
+    public *;
+}
+```
+
 
 # Step 6: Launch the event discovery
 
