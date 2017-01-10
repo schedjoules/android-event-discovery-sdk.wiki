@@ -141,4 +141,4 @@ new BasicEventDiscovery()
 
 # Congratulations
 
-You can now launch the Event Discovery from your app.
+You can now launch the Event Discovery from your app. You may now proceed with the [[Customization Guide]].
