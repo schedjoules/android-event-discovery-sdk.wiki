@@ -5,7 +5,9 @@ Getting started with the SchedJoules Event Discovery SDK is easy. Just follow th
 * AndroidStudio 2.x
 * an existing Android project
 
-# Step 1: Add Gradle dependency
+# Step 1: Update Gradle build files
+
+## Add dependency
 
 At present the SDK can be pulled in via [jitpack.io](https://jitpack.io). To make use of that add the `https://jitpack.io` maven repository to your project Gradle file (the `build.gradle` in the root of your project directory). It should look like this:
 
@@ -27,6 +29,37 @@ dependencies {
     // all the other dependencies here
     compile 'com.github.schedjoules:android-event-discovery-sdk:0.4.1'
 }
+```
+
+## Enable data binding
+
+At present the SDK uses data binding for certain screens. This may change but for the time being you have to enable this in your application Gradle build file (the `build.gradle` in your application module directory).
+
+Add the following snippet to the `android` section of that file:
+
+```gradle
+    dataBinding {
+        enabled = true
+    }
+```
+
+## Add packagingOptions
+
+Some libraries contain conflicting files in `META-INF`.
+
+```gradle
+  packagingOptions {
+        exclude 'META-INF/DEPENDENCIES.txt'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/notice.txt'
+        exclude 'META-INF/license.txt'
+        exclude 'META-INF/dependencies.txt'
+        exclude 'META-INF/LGPL2.1'
+    }
 ```
 
 # Step 2: Create API Service
@@ -112,19 +145,7 @@ After you received your key, add it to the `<application>` section of your `Andr
                 android:value="YOUR_PLACES_API_KERY_HERE"/>
 ```
 
-# Step 4: Enable data binding
-
-At present the SDK uses data binding for certain screens. This may change but for the time being you have to enable this in your application Gradle build file (the `build.gradle` in your application module directory).
-
-Add the following snippet to the `android` section of that file:
-
-```gradle
-    dataBinding {
-        enabled = true
-    }
-```
-
-# Step 5: Add Proguard rules for Glide
+# Step 4: Add Proguard rules for Glide
 
 This step only applies if you use Proguard to optimize, shrink or obfuscate your apk, something that you really should do.
 
@@ -139,7 +160,7 @@ The SDK uses Glide to load and present images in the UI. Since we use a custom G
 ```
 
 
-# Step 6: Launch the event discovery
+# Step 5: Launch the event discovery
 
 Congratulations, you've successfully integrated the SDK into your project. Now it's time to actually call the Event Discovery from your code.
 
