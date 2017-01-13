@@ -6,7 +6,7 @@
 * `com.android.support:recyclerview-v7`
 * [`rfc5545-datetime`](https://github.com/dmfs/rfc5545-datetime) ([NOTICE](https://raw.githubusercontent.com/dmfs/rfc5545-datetime/master/NOTICE))
 * [`http-client-essentials-suite`](https://github.com/dmfs/http-client-essentials-suite) ([NOTICE](https://raw.githubusercontent.com/dmfs/http-client-essentials-suite/master/NOTICE))
-* [`Dumbledore`](https://github.com/dmfs/Dumbledore) ([NOTICE](https://raw.githubusercontent.com/dmfs/Dumbledore/master/NOTICE))
+* [`MicroFragments`](https://github.com/dmfs/MicroFragments) ([NOTICE](https://raw.githubusercontent.com/dmfs/MicroFragments/master/NOTICE))
 * [`SchedJoules java-api-client`](https://github.com/schedjoules/java-api-client)
 * [`multiline-collapsingtoolbar`](https://github.com/opacapp/multiline-collapsingtoolbar)
 * [`FlexibleAdapter`](https://github.com/davideas/FlexibleAdapter)
