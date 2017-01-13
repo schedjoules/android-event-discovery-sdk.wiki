@@ -45,7 +45,7 @@ Add the following snippet to the `android` section of that file:
 
 ## Add packagingOptions
 
-Some libraries contain conflicting files in `META-INF`.
+Some libraries contain conflicting files in `META-INF`. The following directive will make sure they are removed.
 
 ```gradle
   packagingOptions {
