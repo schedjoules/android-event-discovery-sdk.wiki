@@ -5,6 +5,8 @@ Getting started with the SchedJoules Event Discovery SDK is easy. Just follow th
 * AndroidStudio 2.x
 * an existing Android project
 
+Also check the [[Requirements]].
+
 # Step 1: Update Gradle build files
 
 ## Add dependency
@@ -67,9 +69,12 @@ The SDK uses a service to connect to the SchedJoules API. While most code of the
 In particular these are:
 * your SchedJoules API Key (see [[Getting an API key]])
 
-   Note: Do not use the demo key (the one we use in this guide) for production releases.
+   Note: **Do not use the demo key (the one we use in this guide) for production releases.**
 
 * an `HttpRequestExecutor` to send HTTP requests
+
+   The copy and paste snippet below uses an `HttpRequestExecutor` based on `HttpUrlConnection` which should work for most use cases. Please reach out to us if you want to use any other HTTP client implementation.
+
 * a `UserIdentifier` for the current user
 
    The user-id should be unique per installation. It can be a random string, but it should not change after the first launch. Using `new SharedPrefsUserIdentifier(context)` satisfies these requirements.
@@ -77,9 +82,9 @@ In particular these are:
 The service must extend `AbstractApiService` and provide an `ApiFactory` to the constructor. In general it will look like this (copy and paste ready):
 
 ```Java
-public final class ApiService extends AbstractApiService
+public final class SchedjoulesApiService extends AbstractApiService
 {
-    public ApiService()
+    public SchedjoulesApiService()
     {
         super(new ApiFactory()
         {
@@ -107,7 +112,6 @@ public final class ApiService extends AbstractApiService
     }
 }
 ```
-This copy and paste snippet uses an `HttpRequestExecutor` based on `HttpUrlConnection` which should work for most use cases. Please reach out to us if you want to use any other HTTP client implementation.
 
 # Step 3: Update `AndroidManifest.xml`
 
@@ -119,13 +123,13 @@ Most apps probably already use Internet Permission. If you don't you have to add
     <uses-permission android:name="android.permission.INTERNET"/>
 ```
 
-## Register the `ApiService`
+## Register the `SchedjoulesApiService`
 
-Like all services the `ApiService` needs to be registered in the AndroidManifest. Just add the following snippet (make sure the `name` points to the right class)
+Like all services the `SchedjoulesApiService` needs to be registered in the AndroidManifest. Just add the following snippet (make sure the `name` points to the right class)
 
 ```xml
         <service
-            android:name=".ApiService"
+            android:name=".SchedjoulesApiService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.schedjoules.API"/>
@@ -147,7 +151,7 @@ After you received your key, add it to the `<application>` section of your `Andr
 
 # Step 4: Add Proguard rules for Glide
 
-This step only applies if you use Proguard to optimize, shrink or obfuscate your apk, something that you really should do.
+This step only applies if you use Proguard to optimize, shrink or obfuscate your apk.
 
 The SDK uses Glide to load and present images in the UI. Since we use a custom Glide module you need to add the following lines to your Proguard configuration (if not already present):
 
@@ -167,7 +171,7 @@ Congratulations, you've successfully integrated the SDK into your project. Now i
 We've made it easy to do this. You don't need to fiddle with `Intent`s or such. To launch the Event Discovery just execute the following code:
 
 ```Java
-new BasicEventDiscovery().start(context);
+new BasicEventDiscovery().start(activity);
 ```
 
 You can launch the Event Discovery for a specific date by calling `withStart(DateTime)` like so:
@@ -182,7 +186,7 @@ or if you have a timestamp of the date like so:
 new BasicEventDiscovery()
     // start the Event Discovery at the given absolute time
     .withStart(new DateTime(millisSinceTheEpoch))
-    .start(context);
+    .start(activity);
 ```
 
 # Congratulations
