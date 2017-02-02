@@ -29,7 +29,7 @@ Now add SchedJoules `android-event-discovery-sdk` to the dependencies of your pr
 dependencies {
     compile 'com.android.support:appcompat-v7:23.4.0'
     // all the other dependencies here
-    compile 'com.github.schedjoules:android-event-discovery-sdk:0.4.1'
+    compile 'com.github.schedjoules:android-event-discovery-sdk:1.0'
 }
 ```
 
