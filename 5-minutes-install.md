@@ -123,6 +123,14 @@ Most apps probably already use Internet Permission. If you don't you have to add
     <uses-permission android:name="android.permission.INTERNET"/>
 ```
 
+## If your `targetSdkVersion` is lower than 23, add this:
+
+```
+    <!--suppress AndroidDomInspection -->
+    <uses-permission-sdk-23 tools:node="removeAll"/>
+```
+This removes the `ACCESS_FINE_LOCATION` permission that the SDK normally requests runtime at the place of usage on the location picker screen, but with `targetSdkVersion` less than 23, the permission would be requested upon installation, and to avoid that you can remove the permission definition this way. (This of course also means that the current location detection feature will not be available in the SDK.)
+
 ## Register the `SchedjoulesApiService`
 
 Like all services the `SchedjoulesApiService` needs to be registered in the AndroidManifest. Just add the following snippet (make sure the `name` points to the right class)
