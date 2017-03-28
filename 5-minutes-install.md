@@ -129,7 +129,7 @@ This step is only required if your app doesn't have `ACCESS_FINE_LOCATION` permi
 
 Add the following snippet to your AndroidManifest:
 
-```
+```xml
     <!--suppress AndroidDomInspection -->
     <uses-permission-sdk-23 tools:node="removeAll"/>
 ```
