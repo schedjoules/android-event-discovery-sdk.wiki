@@ -119,7 +119,7 @@ public final class SchedjoulesApiService extends AbstractApiService
 
 Most apps probably already use Internet Permission. If you don't you have to add it to your Manifest, since the SDK can't load anything without Internet:
 
-```
+```xml
     <uses-permission android:name="android.permission.INTERNET"/>
 ```
 
