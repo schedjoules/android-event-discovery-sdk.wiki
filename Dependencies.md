@@ -27,4 +27,7 @@
 ## Proprietary dependencies
 
 * `com.google.android.gms:play-services-places`
+
+#### Added in [Version 1.4](https://github.com/schedjoules/android-event-discovery-sdk/releases/tag/1.4)
+
 * `com.google.android.gms:play-services-location`
