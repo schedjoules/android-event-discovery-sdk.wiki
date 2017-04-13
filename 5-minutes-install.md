@@ -149,9 +149,9 @@ Like all services the `SchedjoulesApiService` needs to be registered in the Andr
         </service>
 ```
 
-## Add your Google Places API key
+## Add your Google Places+Maps API key
 
-The SDK currently uses Google places to search for locations. For this to work you need to provide your [own (free) Places API key](https://developers.google.com/places/web-service/get-api-key?hl=en) if you don't do that already.
+The SDK currently uses Google places to search for locations. For this to work you need to provide your [own (free) Places+Maps API key](https://developers.google.com/places/web-service/get-api-key?hl=en) if you don't do that already. Also make sure to enable the (free) [Android Maps Services](https://developers.google.com/maps/documentation/android-api/signup?hl=en).
 
 After you received your key, add it to the `<application>` section of your `AndroidManifest.xml` like so:
 
