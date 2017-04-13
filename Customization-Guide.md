@@ -32,14 +32,9 @@ To release the `Dovecote` call this when the Activity or Fragment is destroyed:
 
 # Custom color scheme
 
-By default the SDK uses the SchedJoules primary and accent colors. However, you can easily override them with your own by overriding these colors in your `values/colors.xml` file
+~By default the SDK uses the SchedJoules primary and accent colors. However, you can easily override them with your own by overriding these colors in your `values/colors.xml` file~
 
-```xml
-    <!-- SchedJoules Event Discovery customization -->
-    <color name="schedjoules_colorPrimary">@color/colorPrimary</color>
-    <color name="schedjoules_colorPrimaryDark">@color/colorPrimaryDark</color>
-    <color name="schedjoules_colorAccent">@color/colorAccent</color>
-```
+As of SDK version 1.4 custom colors are no longer supported. However, it's planned to provide an alternate dark theme in future releases. An option to provide a custom theme is still being discussed.
 
 # Intercept "Add to calendar" action
 
