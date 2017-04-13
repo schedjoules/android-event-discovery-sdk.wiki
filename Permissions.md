@@ -11,3 +11,7 @@ The SDK and some of it's dependencies require certain permissions. This page giv
   <uses-permission-sdk-23 tools:node="removeAll"/>
     ```
     Otherwise the user will have to confirm this at install time on Android 6+ devices.
+
+* `android.permission.ACCESS_NETWORK_STATE`
+
+   This is added and required by the Google Maps SDK. At this time, the Event Discovery SDK doesn't use any functions that require this Permission.
