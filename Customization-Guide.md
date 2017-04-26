@@ -30,6 +30,18 @@ To release the `Dovecote` call this when the Activity or Fragment is destroyed:
         mCoverageDoveCote.dispose();
 ```
 
+# Dark color scheme
+            
+By default the SDK runs with a light scheme. Since version 1.5 there is also a dark theme available.
+
+To launch the SDK in a dark theme just pass `R.style.SchedJoules_Theme_Dark` to `withTheme(int)` like so:
+```java
+new BasicEventDiscovery()
+    .withStart()
+    .withTheme(R.style.SchedJoules_Theme_Dark)
+    .start(context);
+```
+
 # Custom color scheme
 
 ~By default the SDK uses the SchedJoules primary and accent colors. However, you can easily override them with your own by overriding these colors in your `values/colors.xml` file~
