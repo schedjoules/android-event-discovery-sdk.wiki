@@ -125,7 +125,7 @@ Most apps probably already use Internet Permission. If you don't you have to add
 
 ## Optional: remove location permission
 
-This step is only required if your app doesn't have `ACCESS_FINE_LOCATION` permission *and* your `targetSdkVersion` is lower than 23.
+This step is required if your app doesn't have `ACCESS_FINE_LOCATION` permission *and* your `targetSdkVersion` is lower than 23. If you already included `ACCESS_FINE_LOCATION` for all SDK levels, see below.
 
 Add the following snippet to your AndroidManifest:
 
@@ -135,6 +135,15 @@ Add the following snippet to your AndroidManifest:
 ```
 This removes the `ACCESS_FINE_LOCATION` permission that the SDK normally requests at runtime when the user selects "Current Location". With `targetSdkVersion` < 23, the permission would be requested upon installation. To avoid that you can remove the permission definition this way, which will also remove the "Current Location" item from the location picker.
 
+If your app already includes `ACCESS_FINE_LOCATION` for all SDK levels, you have to remove the permission too. Since recently Google Play Store also complains if the permission is specified in general and for SDK level 23+, hence you need to remove the SDK 23+ version like this:
+
+
+```xml
+    <!--suppress AndroidDomInspection -->
+    <uses-permission-sdk-23
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        tools:node="removeAll"/>
+```
 ## Register the `SchedjoulesApiService`
 
 Like all services the `SchedjoulesApiService` needs to be registered in the AndroidManifest. Just add the following snippet (make sure the `name` points to the right class)
