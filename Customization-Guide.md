@@ -46,7 +46,7 @@ new BasicEventDiscovery()
 
 ~By default the SDK uses the SchedJoules primary and accent colors. However, you can easily override them with your own by overriding these colors in your `values/colors.xml` file~
 
-As of SDK version 1.4 custom colors are no longer supported. However, it's planned to provide an alternate dark theme in future releases. An option to provide a custom theme is still being discussed.
+As of SDK version 1.4 custom colors are no longer supported. At present we only provide a light and a dark scheme. An option to provide a custom theme is still being discussed.
 
 # Intercept "Add to calendar" action
 
