@@ -92,21 +92,9 @@ public final class SchedjoulesApiService extends AbstractApiService
             @Override
             public Api schedJoulesApi(@NonNull Context context)
             {
-                return new SchedJoulesApi(
-                        new SchedJoulesApiClient(
-                                // this is the demo API key. Make sure to insert your own.
-                                new StringAccessToken("0443a55244bb2b6224fd48e0416f0d9c")),
-                        new Branded(
-                                new Retrying(
-                                        new HttpUrlConnectionExecutor(
-                                                new Finite(
-                                                        new DefaultHttpUrlConnectionFactory(),
-                                                        5000,
-                                                        5000)),
-                                        new DefaultRetryPolicy(3)),
-                                // make sure to use the BuildConfig of your application
-                                new VersionedProduct(BuildConfig.APPLICATION_ID, BuildConfig.VERSION_NAME)),
-                        new SharedPrefsUserIdentifier(context));
+                return new DefaultApi(
+                        context,
+                        new StringAccessToken("0443a55244bb2b6224fd48e0416f0d9c"));
             }
         });
     }
