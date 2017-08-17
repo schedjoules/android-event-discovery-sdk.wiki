@@ -20,6 +20,8 @@ allprojects {
         // … optionally other repositories here …
         // add jitpack.io if not already in here:
         maven { url "https://jitpack.io" }
+        // also add maven.google.com to get some of the dependencies
+        maven { url 'https://maven.google.com' }
     }
 }
 ```
