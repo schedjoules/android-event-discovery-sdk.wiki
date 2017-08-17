@@ -20,6 +20,11 @@
 * [`uri-toolkit`](https://github.com/dmfs/uri-toolkit) ([NOTICE](https://raw.githubusercontent.com/dmfs/uri-toolkit/master/NOTICE))
 * [`optional`](https://github.com/dmfs/optional) ([NOTICE](https://raw.githubusercontent.com/dmfs/optional/master/NOTICE))
 
+#### Added in [Version 1.11](https://github.com/schedjoules/android-event-discovery-sdk/releases/tag/1.11)
+
+* [`android.arch.lifecycle`](https://developer.android.com/reference/android/arch/lifecycle/package-summary.html)
+* [`flexbox`](https://github.com/google/flexbox-layout)
+
 ## Dependencies under mixed Open Source licenses
 
 * [`Glide`](https://github.com/bumptech/glide) (see [LICENSE](https://github.com/bumptech/glide/blob/master/LICENSE))
