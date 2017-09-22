@@ -27,7 +27,7 @@
 
 #### Added in [Version 1.14](https://github.com/schedjoules/android-event-discovery-sdk/releases/tag/1.14)
 
-* [`jems`](https://github.com/dmfs/jems) ([NOTICE](https://raw.githubusercontent.com/dmfs/jems/master/NOTICE)) (replacing `optionals`)
+* [`jems`](https://github.com/dmfs/jems) ([NOTICE](https://raw.githubusercontent.com/dmfs/jems/master/NOTICE)) (replacing `optional`)
 
 
 
