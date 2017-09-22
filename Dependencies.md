@@ -18,12 +18,18 @@
 #### Added in [Version 1.4](https://github.com/schedjoules/android-event-discovery-sdk/releases/tag/1.4)
 
 * [`uri-toolkit`](https://github.com/dmfs/uri-toolkit) ([NOTICE](https://raw.githubusercontent.com/dmfs/uri-toolkit/master/NOTICE))
-* [`optional`](https://github.com/dmfs/optional) ([NOTICE](https://raw.githubusercontent.com/dmfs/optional/master/NOTICE))
+* [`optional`](https://github.com/dmfs/optional) ([NOTICE](https://raw.githubusercontent.com/dmfs/optional/master/NOTICE)) (replaced by jems in [Version 1.14](https://github.com/schedjoules/android-event-discovery-sdk/releases/tag/1.14))
 
 #### Added in [Version 1.11](https://github.com/schedjoules/android-event-discovery-sdk/releases/tag/1.11)
 
-* [`android.arch.lifecycle`](https://developer.android.com/reference/android/arch/lifecycle/package-summary.html)
+* [`android.arch.lifecycle`](https://developer.android.com/reference/android/arch/lifecycle/package-summary.html) (removed in [Version 1.14](https://github.com/schedjoules/android-event-discovery-sdk/releases/tag/1.14))
 * [`flexbox`](https://github.com/google/flexbox-layout)
+
+#### Added in [Version 1.14](https://github.com/schedjoules/android-event-discovery-sdk/releases/tag/1.14)
+
+* [`jems`](https://github.com/dmfs/jems) ([NOTICE](https://raw.githubusercontent.com/dmfs/jems/master/NOTICE)) (replacing `optionals`)
+
+
 
 ## Dependencies under mixed Open Source licenses
 
